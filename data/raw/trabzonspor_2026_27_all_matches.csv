@@ -1,0 +1,25 @@
+competition,stage_week,date,time,opponent,home_away,venue,ts_goals,opp_goals,result,points,score,goal_diff,is_europe
+Süper Lig,Week 1,2026-08-15,19:00,Kasımpaşa SK,Away,Recep Tayyip Erdoğan Stadyumu,1,1,Draw,1,1-1,0,False
+UEFA Europa League,Play-off 1st Leg,2026-08-20,20:00,Ferencváros,Home,Akyazı Stadyumu,0,1,Loss,0,0-1,-1,True
+Süper Lig,Week 2,2026-08-23,19:00,İstanbul Başakşehir FK,Home,Akyazı Stadyumu,2,1,Win,3,2-1,1,False
+UEFA Europa League,Play-off 2nd Leg,2026-08-27,21:30,Ferencváros,Away,Groupama Arena,0,4,Loss,0,0-4,-4,True
+Süper Lig,Week 3,2026-08-31,21:30,Amed Sportif Faaliyetler,Away,Diyarbakır Stadyumu,1,2,Loss,0,1-2,-1,False
+Süper Lig,Week 4,2026-09-06,20:00,Gençlerbirliği,Home,Akyazı Stadyumu,5,0,Win,3,5-0,5,False
+Süper Lig,Week 5,2026-09-12,20:00,Konyaspor,Away,Konya Büyükşehir Belediyesi Stadium,0,1,Loss,0,0-1,-1,False
+Süper Lig,Week 6,2026-09-19,20:00,Galatasaray,Home,Akyazı Stadyumu,4,0,Win,3,4-0,4,False
+Süper Lig,Week 7,2026-10-10,16:00,Samsunspor,Away,Yeni 19 Mayıs Stadı,3,0,Win,3,3-0,3,False
+UEFA Conference League,Matchday 1,2026-10-15,19:45,KuPS Kuopio,Away,Tammelan Stadion,4,2,Win,3,4-2,2,True
+Süper Lig,Week 8,2026-10-19,20:00,Beşiktaş,Home,Akyazı Stadyumu,2,0,Win,3,2-0,2,False
+UEFA Conference League,Matchday 2,2026-10-22,19:45,Hearts,Home,Akyazı Stadyumu,2,0,Win,3,2-0,2,True
+Süper Lig,Week 9,2026-10-26,19:00,Çaykur Rizespor,Away,Çaykur Didi Stadyumu,4,3,Win,3,4-3,1,False
+Süper Lig,Week 10,2026-11-01,16:00,Gaziantep FK,Home,Akyazı Stadyumu,2,0,Win,3,2-0,2,False
+UEFA Conference League,Matchday 3,2026-11-05,20:45,SC Freiburg,Home,Akyazı Stadyumu,0,1,Loss,0,0-1,-1,True
+Süper Lig,Week 11,2026-11-08,18:30,Alanyaspor,Away,Alanya Oba Stadyumu,2,0,Win,3,2-0,2,False
+Süper Lig,Week 12,2026-11-22,19:00,Eyüpspor,Home,Akyazı Stadyumu,1,0,Win,3,1-0,1,False
+UEFA Conference League,Matchday 4,2026-11-26,23:00,CSKA Sofia,Away,Bulgaristan Ordu Stadyumu,2,1,Win,3,2-1,1,True
+Süper Lig,Week 13,2026-11-30,19:00,Göztepe,Away,Gürsel Aksel Stadyumu,1,0,Win,3,1-0,1,False
+Süper Lig,Week 14,2026-12-06,19:00,Çorum FK,Home,Akyazı Stadyumu,3,0,Win,3,3-0,3,False
+UEFA Conference League,Matchday 5,2026-12-10,20:45,Jablonec,Home,Akyazı Stadyumu,2,0,Win,3,2-0,2,True
+Süper Lig,Week 15,2026-12-13,19:00,Fenerbahçe SK,Away,Şükrü Saracoğlu Spor Kompleksi,1,3,Loss,0,1-3,-2,False
+UEFA Conference League,Matchday 6,2026-12-17,23:00,FK Crvena zvezda,Away,Rajko Mitić Stadyumu,1,2,Loss,0,1-2,-1,True
+Süper Lig,Week 16,2026-12-21,20:00,Kocaelispor,Home,Akyazı Stadyumu,0,1,Loss,0,0-1,-1,False

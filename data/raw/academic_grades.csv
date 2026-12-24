@@ -1,0 +1,9 @@
+course_code,course_name,exam_type,date,grade,range_max,grade_out_of_100
+CS204,Advanced Programming,Midterm 1,2026-10-24,53.75,100,53.75
+IE311,IE311,Exam 1,2026-11-08,100.0,100,100.0
+IE303,Decision Economics,Midterm 1,2026-11-11,72.0,100,72.0
+DSA210,Introduction to Data Science,Midterm,2026-11-15,91.0,100,91.0
+FIN301,Financial Management,Midterm,2026-11-18,86.75,100,86.75
+CS204,Advanced Programming,Midterm 2,2026-11-22,31.0,100,31.0
+MATH306,Statistical Modelling,Midterm,2026-11-28,16.5,45,36.67
+IE311,IE311,Exam 2,2026-12-13,91.0,100,91.0
