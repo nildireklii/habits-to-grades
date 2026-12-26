@@ -1,0 +1,7 @@
+feature_x,feature_y,n_days,pearson_r,pearson_p,spearman_rho,significant_p05,plot_path
+steps,active_calories,86,0.9884,0.0,0.983,True,reports/figures/corr_steps_vs_active_calories.png
+youtube_videos_watched,app_youtube_hours,25,0.7658,0.0,0.5941,True,reports/figures/corr_youtube_videos_watched_vs_app_youtube_hours.png
+movies_watched,app_letterboxd_hours,25,0.6922,0.0001,0.6922,True,reports/figures/corr_movies_watched_vs_app_letterboxd_hours.png
+is_ts_match_day,total_screen_hours,25,-0.1885,0.3669,-0.2728,False,reports/figures/corr_is_ts_match_day_vs_total_screen_hours.png
+app_x_hours,total_screen_hours,25,0.1442,0.4917,0.2743,False,reports/figures/corr_app_x_hours_vs_total_screen_hours.png
+calendar_total_hours,total_screen_hours,25,-0.053,0.8015,-0.0527,False,reports/figures/corr_calendar_total_hours_vs_total_screen_hours.png
