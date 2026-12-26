@@ -186,48 +186,28 @@ def clean_letterboxd():
 
 
 # ==========================================
-# 4. YOUTUBE CLEANING
+# 4. YOUTUBE CLEANING (Takeout Klasöründen)
 # ==========================================
 def clean_youtube():
-    zip_path = RAW_DIR / "youtube.zip"
-    if not zip_path.exists():
-        print(f"[SKIP] {zip_path} bulunamadı.")
+    takeout_dir = RAW_DIR / "Takeout"
+    if not takeout_dir.exists():
+        print(f"[SKIP] {takeout_dir} bulunamadı.")
         return
 
     print("YouTube verisi işleniyor...")
     records = []
 
-    with zipfile.ZipFile(zip_path, "r") as z:
-        json_files = [n for n in z.namelist() if n.endswith("watch-history.json")]
-        html_files = [n for n in z.namelist() if n.endswith("watch-history.html")]
+    json_files = list(takeout_dir.rglob("watch-history.json"))
+    html_files = list(takeout_dir.rglob("watch-history.html"))
 
-        if json_files:
-            with z.open(json_files[0]) as f:
-                data = json.load(f)
-                for item in data:
-                    time_str = item.get("time", "")
-                    if not time_str:
-                        continue
-                    dt = pd.to_datetime(time_str, errors="coerce")
-                    if pd.isna(dt):
-                        continue
-                    rec_date = dt.date()
-                    if rec_date < START_DATE:
-                        continue
-                    records.append({
-                        "date": rec_date,
-                        "hour": dt.hour,
-                        "title": item.get("title", ""),
-                    })
-        elif html_files:
-            content = z.read(html_files[0]).decode("utf-8", errors="ignore")
-            # HTML içindeki tarih kalıplarını yakala (örn: Sep 28, 2026, 10:15:30 PM)
-            date_matches = re.findall(
-                r"([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4},\s+\d{1,2}:\d{2}:\d{2}\s+(?:AM|PM))",
-                content
-            )
-            for d_str in date_matches:
-                dt = pd.to_datetime(d_str, errors="coerce")
+    if json_files:
+        with open(json_files[0], "r", encoding="utf-8") as f:
+            data = json.load(f)
+            for item in data:
+                time_str = item.get("time", "")
+                if not time_str:
+                    continue
+                dt = pd.to_datetime(time_str, errors="coerce")
                 if pd.isna(dt):
                     continue
                 rec_date = dt.date()
@@ -236,18 +216,35 @@ def clean_youtube():
                 records.append({
                     "date": rec_date,
                     "hour": dt.hour,
-                    "title": "",
+                    "title": item.get("title", ""),
                 })
-        else:
-            print("[ERROR] youtube.zip içinde watch-history.json veya watch-history.html bulunamadı.")
-            return
+    elif html_files:
+        content = html_files[0].read_text(encoding="utf-8", errors="ignore")
+        date_matches = re.findall(
+            r"([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4},\s+\d{1,2}:\d{2}:\d{2}\s+(?:AM|PM))",
+            content
+        )
+        for d_str in date_matches:
+            dt = pd.to_datetime(d_str, errors="coerce")
+            if pd.isna(dt):
+                continue
+            rec_date = dt.date()
+            if rec_date < START_DATE:
+                continue
+            records.append({
+                "date": rec_date,
+                "hour": dt.hour,
+                "title": "",
+            })
+    else:
+        print("[ERROR] Takeout klasörü içinde watch-history.json veya watch-history.html bulunamadı.")
+        return
 
     if not records:
         print(f"[WARN] {START_DATE} ve sonrası için YouTube izleme kaydı bulunamadı.")
         return
 
     df = pd.DataFrame(records)
-    # Günlük özet: toplam video sayısı ve gece (00:00 - 05:59) izlenen video sayısı
     df["is_late_night"] = df["hour"].between(0, 5).astype(int)
     daily = df.groupby("date").agg(
         youtube_videos_watched=("date", "count"),
