@@ -3,12 +3,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from datetime import datetime
 import re
+import json
 import pandas as pd
 
 # ==========================================
 # CONFIGURATION
 # ==========================================
-START_DATE = pd.to_datetime("2026-10-28").date()
+START_DATE = pd.to_datetime("2026-09-28").date()
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
@@ -27,7 +28,6 @@ def clean_apple_health():
     records = []
 
     with zipfile.ZipFile(zip_path, "r") as z:
-        # Zip içindeki export.xml dosyasını bul
         xml_candidates = [name for name in z.namelist() if name.endswith("export.xml")]
         if not xml_candidates:
             print("[ERROR] Zip içinde export.xml bulunamadı.")
@@ -54,7 +54,6 @@ def clean_apple_health():
                 if not start_str:
                     continue
 
-                # Tarih kısmını al (YYYY-MM-DD)
                 rec_date = pd.to_datetime(start_str[:10]).date()
                 if rec_date < START_DATE:
                     continue
@@ -67,7 +66,6 @@ def clean_apple_health():
                     t1 = pd.to_datetime(start_str)
                     t2 = pd.to_datetime(end_str)
                     val = (t2 - t1).total_seconds() / 3600.0
-                    # Sadece uyku aşamalarını veya in-bed dışındaki gerçek uykuyu al
                     sleep_val = rec.attrib.get("value", "")
                     if "InBed" in sleep_val:
                         continue
@@ -80,12 +78,11 @@ def clean_apple_health():
                 records.append({"date": rec_date, "metric": metric, "value": val})
 
     if not records:
-        print("[WARN] 28 Ekim 2026 ve sonrası için Apple Health kaydı bulunamadı.")
+        print(f"[WARN] {START_DATE} ve sonrası için Apple Health kaydı bulunamadı.")
         return
 
     df = pd.DataFrame(records)
 
-    # Günlük özet tablo oluştur
     daily_steps = df[df["metric"] == "steps"].groupby("date")["value"].sum()
     daily_dist = df[df["metric"] == "distance_km"].groupby("date")["value"].sum()
     daily_cal = df[df["metric"] == "active_calories"].groupby("date")["value"].sum()
@@ -147,7 +144,7 @@ def clean_calendar():
         })
 
     if not rows:
-        print("[WARN] 28 Ekim 2026 ve sonrası için takvim etkinliği bulunamadı.")
+        print(f"[WARN] {START_DATE} ve sonrası için takvim etkinliği bulunamadı.")
         return
 
     df_cal = pd.DataFrame(rows).sort_values("date")
@@ -176,18 +173,90 @@ def clean_letterboxd():
 
     df = pd.read_csv(source_path)
 
-    # Tarih sütununu belirle (diary.csv -> 'Watched Date' veya 'Date', watched.csv -> 'Date')
     date_col = "Watched Date" if "Watched Date" in df.columns else "Date"
     df["date"] = pd.to_datetime(df[date_col], errors="coerce").dt.date
     df = df[df["date"] >= START_DATE].sort_values("date")
 
-    # Sadece analizde işimize yarayacak sütunları tut
     keep_cols = [c for c in ["date", "Name", "Year", "Rating", "Rewatch"] if c in df.columns]
     df_clean = df[keep_cols]
 
     out_path = PROCESSED_DIR / "letterboxd_watched.csv"
     df_clean.to_csv(out_path, index=False)
     print(f"[OK] {out_path} kaydedildi. ({len(df_clean)} film)")
+
+
+# ==========================================
+# 4. YOUTUBE CLEANING
+# ==========================================
+def clean_youtube():
+    zip_path = RAW_DIR / "youtube.zip"
+    if not zip_path.exists():
+        print(f"[SKIP] {zip_path} bulunamadı.")
+        return
+
+    print("YouTube verisi işleniyor...")
+    records = []
+
+    with zipfile.ZipFile(zip_path, "r") as z:
+        json_files = [n for n in z.namelist() if n.endswith("watch-history.json")]
+        html_files = [n for n in z.namelist() if n.endswith("watch-history.html")]
+
+        if json_files:
+            with z.open(json_files[0]) as f:
+                data = json.load(f)
+                for item in data:
+                    time_str = item.get("time", "")
+                    if not time_str:
+                        continue
+                    dt = pd.to_datetime(time_str, errors="coerce")
+                    if pd.isna(dt):
+                        continue
+                    rec_date = dt.date()
+                    if rec_date < START_DATE:
+                        continue
+                    records.append({
+                        "date": rec_date,
+                        "hour": dt.hour,
+                        "title": item.get("title", ""),
+                    })
+        elif html_files:
+            content = z.read(html_files[0]).decode("utf-8", errors="ignore")
+            # HTML içindeki tarih kalıplarını yakala (örn: Sep 28, 2026, 10:15:30 PM)
+            date_matches = re.findall(
+                r"([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4},\s+\d{1,2}:\d{2}:\d{2}\s+(?:AM|PM))",
+                content
+            )
+            for d_str in date_matches:
+                dt = pd.to_datetime(d_str, errors="coerce")
+                if pd.isna(dt):
+                    continue
+                rec_date = dt.date()
+                if rec_date < START_DATE:
+                    continue
+                records.append({
+                    "date": rec_date,
+                    "hour": dt.hour,
+                    "title": "",
+                })
+        else:
+            print("[ERROR] youtube.zip içinde watch-history.json veya watch-history.html bulunamadı.")
+            return
+
+    if not records:
+        print(f"[WARN] {START_DATE} ve sonrası için YouTube izleme kaydı bulunamadı.")
+        return
+
+    df = pd.DataFrame(records)
+    # Günlük özet: toplam video sayısı ve gece (00:00 - 05:59) izlenen video sayısı
+    df["is_late_night"] = df["hour"].between(0, 5).astype(int)
+    daily = df.groupby("date").agg(
+        youtube_videos_watched=("date", "count"),
+        youtube_late_night_videos=("is_late_night", "sum"),
+    ).reset_index().sort_values("date")
+
+    out_path = PROCESSED_DIR / "youtube_daily.csv"
+    daily.to_csv(out_path, index=False)
+    print(f"[OK] {out_path} kaydedildi. ({len(daily)} gün, toplam {len(df)} video)")
 
 
 # ==========================================
@@ -198,4 +267,5 @@ if __name__ == "__main__":
     clean_apple_health()
     clean_calendar()
     clean_letterboxd()
+    clean_youtube()
     print("--- Tüm işlemler tamamlandı ---")
