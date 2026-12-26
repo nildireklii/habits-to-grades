@@ -1,0 +1,331 @@
+feature_x,feature_y,n_days,pearson_r,pearson_p,spearman_rho,spearman_p,direction,strength,significant_p05
+movies_watched,watched_movie,108,0.9534,0.0,0.9997,0.0,Positive,Strong,True
+ts_points,ts_goal_diff,16,0.9035,0.0,0.7807,0.0004,Positive,Strong,True
+ts_points,app_geminigooglecom_hours,6,0.8968,0.0154,0.8783,0.0213,Positive,Strong,True
+ts_goal_diff,app_geminigooglecom_hours,6,0.8532,0.0308,0.8407,0.0361,Positive,Strong,True
+youtube_videos_watched,app_youtube_hours,25,0.7658,0.0,0.5941,0.0017,Positive,Strong,True
+youtube_late_night_videos,watched_youtube_late,108,0.7624,0.0,0.9966,0.0,Positive,Strong,True
+total_screen_hours,app_safari_hours,25,0.7316,0.0,0.6721,0.0002,Positive,Strong,True
+app_safari_hours,app_googlecom_hours,25,0.721,0.0,0.6524,0.0004,Positive,Strong,True
+ts_points,app_googlecom_hours,6,0.7114,0.1129,0.8911,0.0171,Positive,Strong,False
+youtube_videos_watched,app_finder_hours,25,0.7027,0.0001,0.069,0.7431,Positive,Strong,True
+total_screen_hours,app_finder_hours,25,0.666,0.0003,0.2942,0.1535,Positive,Moderate,True
+app_youtube_hours,app_finder_hours,25,0.6312,0.0007,0.2193,0.2921,Positive,Moderate,True
+ts_points,app_preview_hours,6,-0.6242,0.1853,-0.6928,0.127,Negative,Moderate,False
+steps,app_instagram_hours,25,-0.6158,0.001,-0.6613,0.0003,Negative,Moderate,True
+total_screen_hours,youtube_videos_watched,25,0.6084,0.0013,0.1404,0.5033,Positive,Moderate,True
+ts_goal_diff,app_microsoft_powerpoint_hours,6,0.6024,0.2057,0.4004,0.4315,Positive,Moderate,False
+total_screen_hours,ts_points,6,0.597,0.2109,0.488,0.3262,Positive,Moderate,False
+ts_points,app_safari_hours,6,0.552,0.2561,0.8911,0.0171,Positive,Moderate,False
+ts_goal_diff,steps,16,-0.5146,0.0414,-0.5118,0.0427,Negative,Moderate,True
+ts_points,app_microsoft_powerpoint_hours,6,0.4937,0.3196,0.5185,0.292,Positive,Moderate,False
+app_safari_hours,app_geminigooglecom_hours,25,0.4927,0.0123,0.4598,0.0207,Positive,Moderate,True
+total_screen_hours,app_youtube_hours,25,0.4865,0.0137,0.2077,0.3192,Positive,Moderate,True
+youtube_videos_watched,watched_youtube,108,0.4819,0.0,0.7764,0.0,Positive,Moderate,True
+app_whatsapp_hours,app_sucoursesabanciunivedu_hours,25,0.4794,0.0153,0.5745,0.0027,Positive,Moderate,True
+ts_goal_diff,app_googlecom_hours,6,0.4729,0.3435,0.6471,0.1649,Positive,Moderate,False
+total_screen_hours,app_googlecom_hours,25,0.4719,0.0172,0.4405,0.0275,Positive,Moderate,True
+movies_watched,avg_movie_rating,7,-0.4642,0.294,-0.4278,0.3383,Negative,Moderate,False
+ts_goal_diff,app_preview_hours,6,-0.4636,0.3544,-0.4116,0.4175,Negative,Moderate,False
+steps,app_mail_hours,25,-0.4593,0.0209,-0.4308,0.0316,Negative,Moderate,True
+ts_points,app_mail_hours,6,-0.4472,0.3739,-0.4472,0.3739,Negative,Moderate,False
+app_sucoursesabanciunivedu_hours,app_gemini_hours,25,0.4385,0.0283,0.3671,0.071,Positive,Moderate,True
+watched_youtube,app_geminigooglecom_hours,25,-0.4251,0.0342,-0.3126,0.1282,Negative,Moderate,True
+youtube_videos_watched,app_safari_hours,25,0.4248,0.0343,0.2245,0.2807,Positive,Moderate,True
+watched_youtube_late,app_safari_hours,25,0.4246,0.0344,0.234,0.2603,Positive,Moderate,True
+ts_points,steps,16,-0.4244,0.1014,-0.4697,0.0664,Negative,Moderate,False
+youtube_late_night_videos,app_gemini_hours,25,0.4158,0.0387,0.2976,0.1485,Positive,Moderate,True
+app_freenotes_hours,app_sucoursesabanciunivedu_hours,25,0.4099,0.0419,0.5691,0.003,Positive,Moderate,True
+total_screen_hours,app_whatsapp_hours,25,0.4003,0.0474,0.2336,0.2612,Positive,Moderate,True
+total_screen_hours,ts_goal_diff,6,0.3991,0.4331,0.4638,0.3542,Positive,Weak,False
+steps,app_preview_hours,25,-0.3965,0.0498,-0.351,0.0853,Negative,Weak,True
+ts_points,grade_out_of_100,3,-0.3925,0.7432,0.0,1.0,Negative,Weak,False
+ts_points,app_freenotes_hours,6,0.3883,0.4468,0.1155,0.8276,Positive,Weak,False
+total_screen_hours,app_sucoursesabanciunivedu_hours,25,0.3854,0.0571,0.1882,0.3677,Positive,Weak,False
+app_geminigooglecom_hours,app_googlecom_hours,25,0.3833,0.0586,0.3379,0.0986,Positive,Weak,False
+steps,app_sucoursesabanciunivedu_hours,25,0.3825,0.0591,0.4518,0.0234,Positive,Weak,False
+watched_youtube_late,app_youtube_hours,25,0.3804,0.0607,0.515,0.0084,Positive,Weak,False
+app_safari_hours,app_sucoursesabanciunivedu_hours,25,0.374,0.0655,0.2475,0.233,Positive,Weak,False
+ts_goal_diff,app_freenotes_hours,6,0.3731,0.4663,0.1886,0.7204,Positive,Weak,False
+ts_goal_diff,app_x_hours,6,0.3709,0.4692,0.058,0.9131,Positive,Weak,False
+app_instagram_hours,app_googlecom_hours,25,0.3697,0.0689,0.4289,0.0324,Positive,Weak,False
+app_whatsapp_hours,app_mail_hours,25,0.3669,0.0712,0.2168,0.2979,Positive,Weak,False
+watched_youtube_late,app_googlecom_hours,25,0.3657,0.0722,0.3066,0.136,Positive,Weak,False
+app_safari_hours,app_youtube_hours,25,0.3652,0.0726,0.4289,0.0324,Positive,Weak,False
+app_whatsapp_hours,app_preview_hours,25,-0.3599,0.0772,-0.3604,0.0767,Negative,Weak,False
+youtube_videos_watched,app_whatsapp_hours,25,0.3568,0.0799,0.2619,0.206,Positive,Weak,False
+watched_youtube,app_mail_hours,25,-0.3457,0.0905,-0.3296,0.1077,Negative,Weak,False
+watched_youtube_late,app_freenotes_hours,25,-0.3411,0.0952,-0.3647,0.073,Negative,Weak,False
+youtube_videos_watched,youtube_late_night_videos,108,0.3322,0.0004,0.3624,0.0001,Positive,Weak,True
+ts_goal_diff,app_mail_hours,6,-0.3322,0.5201,-0.2657,0.6109,Negative,Weak,False
+app_freenotes_hours,app_instagram_hours,25,-0.329,0.1083,-0.5079,0.0095,Negative,Weak,False
+watched_youtube_late,app_gemini_hours,25,0.3194,0.1196,0.2733,0.1862,Positive,Weak,False
+total_screen_hours,has_exam,25,-0.3188,0.1204,-0.3397,0.0967,Negative,Weak,False
+app_freenotes_hours,app_googlecom_hours,25,-0.3148,0.1254,-0.3215,0.1171,Negative,Weak,False
+youtube_late_night_videos,app_freenotes_hours,25,-0.3144,0.1259,-0.3737,0.0658,Negative,Weak,False
+ts_points,app_sucoursesabanciunivedu_hours,6,0.3136,0.545,0.198,0.7068,Positive,Weak,False
+youtube_videos_watched,watched_youtube_late,108,0.3078,0.0012,0.3587,0.0001,Positive,Weak,True
+is_ts_match_day,app_gemini_hours,25,0.3054,0.1376,0.3153,0.1247,Positive,Weak,False
+ts_goal_diff,app_safari_hours,6,0.3016,0.5614,0.7941,0.0592,Positive,Weak,False
+steps,app_gemini_hours,25,0.3015,0.143,0.3387,0.0977,Positive,Weak,False
+total_screen_hours,steps,25,-0.3015,0.143,-0.5038,0.0102,Negative,Weak,False
+steps,app_geminigooglecom_hours,25,-0.2989,0.1467,-0.2734,0.1861,Negative,Weak,False
+app_youtube_hours,app_googlecom_hours,25,0.2976,0.1485,0.463,0.0198,Positive,Weak,False
+avg_movie_rating,steps,7,-0.2976,0.5168,-0.1123,0.8106,Negative,Weak,False
+app_preview_hours,app_microsoft_powerpoint_hours,25,-0.2968,0.1497,-0.4863,0.0137,Negative,Weak,False
+app_instagram_hours,app_gemini_hours,25,-0.2951,0.1521,-0.3357,0.1009,Negative,Weak,False
+app_safari_hours,app_x_hours,25,-0.294,0.1537,-0.2749,0.1835,Negative,Weak,False
+app_instagram_hours,app_mail_hours,25,0.2927,0.1556,0.1143,0.5863,Positive,Weak,False
+steps,app_googlecom_hours,25,-0.2912,0.1579,-0.3682,0.0701,Negative,Weak,False
+youtube_videos_watched,app_preview_hours,25,-0.2881,0.1626,-0.2694,0.1929,Negative,Weak,False
+app_preview_hours,app_mail_hours,25,0.2854,0.1668,0.3892,0.0545,Positive,Weak,False
+app_safari_hours,app_whatsapp_hours,25,0.2824,0.1714,0.1325,0.5279,Positive,Weak,False
+youtube_late_night_videos,app_youtube_hours,25,0.281,0.1737,0.5092,0.0093,Positive,Weak,False
+app_sucoursesabanciunivedu_hours,app_finder_hours,25,0.2783,0.1779,0.1157,0.582,Positive,Weak,False
+youtube_videos_watched,app_sucoursesabanciunivedu_hours,25,0.2762,0.1813,0.1814,0.3855,Positive,Weak,False
+watched_youtube,app_preview_hours,25,-0.2758,0.182,-0.3076,0.1348,Negative,Weak,False
+app_geminigooglecom_hours,app_preview_hours,25,0.2751,0.1832,0.0606,0.7736,Positive,Weak,False
+watched_movie,app_sucoursesabanciunivedu_hours,25,0.2741,0.1848,0.2687,0.194,Positive,Weak,False
+movies_watched,app_sucoursesabanciunivedu_hours,25,0.2741,0.1848,0.2687,0.194,Positive,Weak,False
+app_safari_hours,app_finder_hours,25,0.2737,0.1855,0.2519,0.2245,Positive,Weak,False
+total_screen_hours,app_instagram_hours,25,0.2735,0.1859,0.387,0.056,Positive,Weak,False
+has_exam,app_safari_hours,25,-0.2682,0.1949,-0.3399,0.0964,Negative,Weak,False
+youtube_late_night_videos,app_safari_hours,25,0.2678,0.1956,0.1785,0.3932,Positive,Weak,False
+watched_movie,app_googlecom_hours,25,0.2642,0.2018,0.3389,0.0974,Positive,Weak,False
+movies_watched,app_googlecom_hours,25,0.2642,0.2018,0.3389,0.0974,Positive,Weak,False
+app_x_hours,app_sucoursesabanciunivedu_hours,25,-0.2627,0.2045,-0.4341,0.0301,Negative,Weak,False
+youtube_late_night_videos,app_preview_hours,25,0.2595,0.2102,0.2625,0.2048,Positive,Weak,False
+is_ts_match_day,app_mail_hours,25,-0.2537,0.221,-0.242,0.2439,Negative,Weak,False
+watched_youtube_late,app_mail_hours,25,-0.2537,0.221,-0.242,0.2439,Negative,Weak,False
+youtube_videos_watched,app_googlecom_hours,25,0.2529,0.2226,0.1399,0.5049,Positive,Weak,False
+youtube_late_night_videos,ts_points,16,-0.2526,0.3451,-0.1378,0.6108,Negative,Weak,False
+watched_youtube,app_whatsapp_hours,25,0.2521,0.224,0.2549,0.2189,Positive,Weak,False
+app_whatsapp_hours,app_finder_hours,25,0.2518,0.2246,0.1218,0.5619,Positive,Weak,False
+youtube_late_night_videos,grade_out_of_100,8,-0.2507,0.5492,-0.2489,0.5522,Negative,Weak,False
+watched_youtube_late,grade_out_of_100,8,-0.2507,0.5492,-0.2489,0.5522,Negative,Weak,False
+ts_points,app_instagram_hours,6,0.25,0.6328,0.2928,0.5734,Positive,Weak,False
+steps,app_safari_hours,25,-0.2456,0.2366,-0.3449,0.0913,Negative,Weak,False
+watched_youtube,watched_youtube_late,108,0.2433,0.0112,0.2433,0.0112,Positive,Weak,True
+youtube_videos_watched,app_instagram_hours,25,0.243,0.2419,0.2273,0.2746,Positive,Weak,False
+app_youtube_hours,app_microsoft_powerpoint_hours,25,-0.2409,0.246,-0.2389,0.2501,Negative,Weak,False
+app_x_hours,app_geminigooglecom_hours,25,-0.2382,0.2514,-0.1869,0.3709,Negative,Weak,False
+ts_goal_diff,has_exam,16,-0.237,0.3767,-0.2346,0.3819,Negative,Weak,False
+app_youtube_hours,app_instagram_hours,25,0.2342,0.2598,0.2724,0.1878,Positive,Weak,False
+app_googlecom_hours,app_mail_hours,25,-0.2317,0.2652,-0.2308,0.267,Negative,Weak,False
+steps,app_freenotes_hours,25,0.2302,0.2684,0.4138,0.0398,Positive,Weak,False
+ts_points,app_whatsapp_hours,6,0.2291,0.6624,0.2928,0.5734,Positive,Weak,False
+app_whatsapp_hours,app_geminigooglecom_hours,25,-0.2286,0.2718,-0.1267,0.5462,Negative,Weak,False
+app_geminigooglecom_hours,app_instagram_hours,25,-0.2223,0.2855,-0.1769,0.3975,Negative,Weak,False
+grade_out_of_100,steps,8,0.22,0.6007,0.0479,0.9103,Positive,Weak,False
+app_microsoft_powerpoint_hours,app_gemini_hours,25,-0.2184,0.2943,-0.0551,0.7938,Negative,Weak,False
+app_sucoursesabanciunivedu_hours,app_microsoft_powerpoint_hours,25,-0.217,0.2974,-0.0643,0.7603,Negative,Weak,False
+steps,app_whatsapp_hours,25,0.2161,0.2994,0.2589,0.2113,Positive,Weak,False
+youtube_late_night_videos,ts_goal_diff,16,-0.2159,0.4219,-0.074,0.7855,Negative,Weak,False
+watched_youtube,grade_out_of_100,8,0.2149,0.6092,0.1901,0.652,Positive,Weak,False
+total_screen_hours,app_geminigooglecom_hours,25,0.2129,0.3069,0.2919,0.1568,Positive,Weak,False
+app_safari_hours,app_gemini_hours,25,0.212,0.3089,-0.0087,0.967,Positive,Weak,False
+app_sucoursesabanciunivedu_hours,app_instagram_hours,25,-0.2109,0.3116,-0.3121,0.1288,Negative,Weak,False
+youtube_videos_watched,app_geminigooglecom_hours,25,-0.2083,0.3178,-0.1646,0.4317,Negative,Weak,False
+app_x_hours,app_instagram_hours,25,0.2052,0.3251,0.6177,0.001,Positive,Weak,False
+steps,app_youtube_hours,25,-0.2032,0.33,-0.1732,0.4076,Negative,Weak,False
+app_preview_hours,app_freenotes_hours,25,-0.2025,0.3316,-0.1917,0.3585,Negative,Weak,False
+watched_youtube_late,app_microsoft_powerpoint_hours,25,-0.2015,0.3341,-0.2192,0.2926,Negative,Weak,False
+ts_goal_diff,app_gemini_hours,6,-0.1997,0.7045,-0.1941,0.7126,Negative,Very Weak / None,False
+ts_goal_diff,app_instagram_hours,6,0.1971,0.7082,0.2029,0.6998,Positive,Very Weak / None,False
+watched_youtube,is_ts_match_day,108,0.1939,0.0444,0.1939,0.0444,Positive,Very Weak / None,True
+youtube_videos_watched,app_freenotes_hours,25,-0.1926,0.3564,-0.2653,0.1999,Negative,Very Weak / None,False
+movies_watched,steps,87,-0.1921,0.0747,-0.1654,0.1257,Negative,Very Weak / None,False
+youtube_videos_watched,avg_movie_rating,7,-0.192,0.68,-0.2643,0.5668,Negative,Very Weak / None,False
+app_instagram_hours,app_microsoft_powerpoint_hours,25,-0.1912,0.3599,-0.2116,0.3098,Negative,Very Weak / None,False
+watched_youtube,app_sucoursesabanciunivedu_hours,25,0.1901,0.3626,0.2576,0.2139,Positive,Very Weak / None,False
+has_exam,app_sucoursesabanciunivedu_hours,25,-0.1901,0.3626,-0.2576,0.2139,Negative,Very Weak / None,False
+total_screen_hours,is_ts_match_day,25,-0.1885,0.3669,-0.2728,0.1871,Negative,Very Weak / None,False
+app_youtube_hours,app_mail_hours,25,-0.1876,0.3692,-0.1273,0.5444,Negative,Very Weak / None,False
+app_youtube_hours,app_freenotes_hours,25,-0.1875,0.3694,-0.247,0.234,Negative,Very Weak / None,False
+watched_youtube,youtube_late_night_videos,108,0.1855,0.0546,0.2425,0.0115,Positive,Very Weak / None,False
+watched_movie,app_mail_hours,25,-0.185,0.376,-0.2143,0.3038,Negative,Very Weak / None,False
+movies_watched,app_mail_hours,25,-0.185,0.376,-0.2143,0.3038,Negative,Very Weak / None,False
+has_exam,app_googlecom_hours,25,-0.185,0.376,-0.2417,0.2444,Negative,Very Weak / None,False
+ts_points,app_x_hours,6,0.1818,0.7304,-0.0976,0.8541,Positive,Very Weak / None,False
+is_ts_match_day,has_exam,108,0.1806,0.0614,0.1806,0.0614,Positive,Very Weak / None,False
+is_ts_match_day,app_microsoft_powerpoint_hours,25,0.1804,0.3882,0.204,0.3279,Positive,Very Weak / None,False
+is_ts_match_day,app_googlecom_hours,25,-0.1786,0.393,-0.2871,0.1641,Negative,Very Weak / None,False
+watched_youtube,app_youtube_hours,25,0.1746,0.4038,0.2446,0.2386,Positive,Very Weak / None,False
+has_exam,app_youtube_hours,25,-0.1746,0.4038,-0.2446,0.2386,Negative,Very Weak / None,False
+movies_watched,app_preview_hours,25,-0.1692,0.4188,-0.1975,0.3441,Negative,Very Weak / None,False
+watched_movie,app_preview_hours,25,-0.1692,0.4188,-0.1975,0.3441,Negative,Very Weak / None,False
+has_exam,app_geminigooglecom_hours,25,-0.1689,0.4195,-0.1989,0.3405,Negative,Very Weak / None,False
+steps,app_x_hours,25,-0.1684,0.4212,-0.4298,0.032,Negative,Very Weak / None,False
+watched_movie,steps,87,-0.1663,0.1236,-0.1615,0.135,Negative,Very Weak / None,False
+youtube_videos_watched,app_gemini_hours,25,0.1661,0.4275,0.1506,0.4723,Positive,Very Weak / None,False
+app_gemini_hours,app_mail_hours,25,-0.1658,0.4285,-0.1085,0.6057,Negative,Very Weak / None,False
+watched_youtube_late,app_whatsapp_hours,25,-0.1645,0.432,-0.2729,0.187,Negative,Very Weak / None,False
+watched_youtube,app_safari_hours,25,-0.1635,0.4347,-0.2266,0.276,Negative,Very Weak / None,False
+youtube_late_night_videos,app_microsoft_powerpoint_hours,25,-0.1634,0.4351,-0.2019,0.3331,Negative,Very Weak / None,False
+youtube_late_night_videos,app_instagram_hours,25,0.1633,0.4354,0.2242,0.2812,Positive,Very Weak / None,False
+has_exam,app_whatsapp_hours,25,-0.1615,0.4406,-0.2265,0.2762,Negative,Very Weak / None,False
+youtube_late_night_videos,app_googlecom_hours,25,0.1611,0.4417,0.25,0.2281,Positive,Very Weak / None,False
+ts_goal_diff,grade_out_of_100,3,-0.1601,0.8976,0.5,0.6667,Negative,Very Weak / None,False
+watched_youtube,watched_movie,108,0.1595,0.0992,0.1595,0.0992,Positive,Very Weak / None,False
+app_finder_hours,app_gemini_hours,25,-0.1594,0.4467,-0.2645,0.2013,Negative,Very Weak / None,False
+app_x_hours,app_youtube_hours,25,-0.1593,0.4468,-0.1234,0.5567,Negative,Very Weak / None,False
+app_safari_hours,app_instagram_hours,25,0.1581,0.4504,0.195,0.3502,Positive,Very Weak / None,False
+app_geminigooglecom_hours,app_youtube_hours,25,-0.1561,0.4563,-0.0114,0.9569,Negative,Very Weak / None,False
+app_geminigooglecom_hours,app_sucoursesabanciunivedu_hours,25,-0.1559,0.4568,-0.0562,0.7896,Negative,Very Weak / None,False
+youtube_late_night_videos,app_mail_hours,25,-0.1554,0.4581,-0.2065,0.3219,Negative,Very Weak / None,False
+movies_watched,app_freenotes_hours,25,0.1542,0.4616,0.2252,0.2792,Positive,Very Weak / None,False
+watched_movie,app_freenotes_hours,25,0.1542,0.4616,0.2252,0.2792,Positive,Very Weak / None,False
+watched_movie,app_safari_hours,25,0.1537,0.4632,0.1842,0.3782,Positive,Very Weak / None,False
+movies_watched,app_safari_hours,25,0.1537,0.4632,0.1842,0.3782,Positive,Very Weak / None,False
+watched_movie,app_microsoft_powerpoint_hours,25,-0.1525,0.4667,-0.2141,0.304,Negative,Very Weak / None,False
+movies_watched,app_microsoft_powerpoint_hours,25,-0.1525,0.4667,-0.2141,0.304,Negative,Very Weak / None,False
+watched_youtube,movies_watched,108,0.1521,0.1162,0.1595,0.0993,Positive,Very Weak / None,False
+watched_youtube,steps,87,-0.1495,0.1669,-0.1187,0.2734,Negative,Very Weak / None,False
+watched_youtube,ts_points,16,-0.1491,0.5816,-0.1491,0.5816,Negative,Very Weak / None,False
+youtube_videos_watched,ts_goal_diff,16,0.1472,0.5864,0.2309,0.3896,Positive,Very Weak / None,False
+is_ts_match_day,app_geminigooglecom_hours,25,-0.1461,0.4859,-0.0782,0.7101,Negative,Very Weak / None,False
+total_screen_hours,app_microsoft_powerpoint_hours,25,-0.1444,0.4909,-0.2314,0.2657,Negative,Very Weak / None,False
+total_screen_hours,app_x_hours,25,0.1442,0.4917,0.2743,0.1845,Positive,Very Weak / None,False
+is_ts_match_day,app_youtube_hours,25,-0.1436,0.4936,-0.0528,0.802,Negative,Very Weak / None,False
+movies_watched,app_geminigooglecom_hours,25,0.1379,0.5111,0.1642,0.4328,Positive,Very Weak / None,False
+watched_movie,app_geminigooglecom_hours,25,0.1379,0.5111,0.1642,0.4328,Positive,Very Weak / None,False
+app_whatsapp_hours,app_freenotes_hours,25,0.1361,0.5164,0.3212,0.1175,Positive,Very Weak / None,False
+watched_youtube,app_freenotes_hours,25,0.135,0.5199,0.1714,0.4125,Positive,Very Weak / None,False
+has_exam,app_freenotes_hours,25,-0.135,0.5199,-0.1714,0.4125,Negative,Very Weak / None,False
+ts_points,app_youtube_hours,6,0.1306,0.8052,0.198,0.7068,Positive,Very Weak / None,False
+total_screen_hours,watched_youtube_late,25,0.1301,0.5355,0.1559,0.4569,Positive,Very Weak / None,False
+youtube_late_night_videos,app_whatsapp_hours,25,-0.1291,0.5386,-0.2649,0.2007,Negative,Very Weak / None,False
+watched_youtube_late,app_preview_hours,25,0.1288,0.5395,0.2195,0.2917,Positive,Very Weak / None,False
+has_exam,app_mail_hours,25,-0.1281,0.5418,-0.1483,0.4793,Negative,Very Weak / None,False
+app_finder_hours,app_mail_hours,25,-0.1275,0.5435,-0.0086,0.9676,Negative,Very Weak / None,False
+youtube_videos_watched,steps,87,-0.1261,0.2446,-0.2365,0.0274,Negative,Very Weak / None,False
+is_ts_match_day,app_safari_hours,25,-0.1248,0.5523,-0.4029,0.0458,Negative,Very Weak / None,False
+movies_watched,app_gemini_hours,25,0.1237,0.5559,0.0662,0.7533,Positive,Very Weak / None,False
+watched_movie,app_gemini_hours,25,0.1237,0.5559,0.0662,0.7533,Positive,Very Weak / None,False
+app_safari_hours,app_microsoft_powerpoint_hours,25,-0.122,0.5613,-0.2038,0.3285,Negative,Very Weak / None,False
+is_ts_match_day,app_sucoursesabanciunivedu_hours,25,-0.1192,0.5702,-0.0394,0.8517,Negative,Very Weak / None,False
+app_preview_hours,app_finder_hours,25,-0.1183,0.5733,-0.1973,0.3445,Negative,Very Weak / None,False
+app_x_hours,app_finder_hours,25,-0.1181,0.5739,-0.0777,0.7121,Negative,Very Weak / None,False
+has_exam,app_preview_hours,25,-0.1171,0.5771,-0.1367,0.5147,Negative,Very Weak / None,False
+is_ts_match_day,grade_out_of_100,8,0.116,0.7845,0.2267,0.5892,Positive,Very Weak / None,False
+watched_youtube_late,app_finder_hours,25,-0.1159,0.5813,-0.1656,0.429,Negative,Very Weak / None,False
+is_ts_match_day,app_finder_hours,25,-0.1159,0.5813,-0.1656,0.429,Negative,Very Weak / None,False
+app_preview_hours,app_sucoursesabanciunivedu_hours,25,-0.1157,0.5819,-0.1746,0.4038,Negative,Very Weak / None,False
+youtube_videos_watched,app_x_hours,25,-0.1134,0.5895,-0.0559,0.7907,Negative,Very Weak / None,False
+is_ts_match_day,watched_movie,108,-0.1098,0.258,-0.1098,0.258,Negative,Very Weak / None,False
+youtube_videos_watched,watched_movie,108,0.1088,0.2625,0.1641,0.0897,Positive,Very Weak / None,False
+app_geminigooglecom_hours,app_freenotes_hours,25,0.1069,0.611,0.0293,0.8893,Positive,Very Weak / None,False
+watched_youtube,app_microsoft_powerpoint_hours,25,0.1056,0.6155,0.1482,0.4795,Positive,Very Weak / None,False
+watched_youtube_late,app_instagram_hours,25,0.1055,0.6157,0.1962,0.3472,Positive,Very Weak / None,False
+is_ts_match_day,app_whatsapp_hours,25,-0.1049,0.6178,-0.091,0.6655,Negative,Very Weak / None,False
+is_ts_match_day,movies_watched,108,-0.1047,0.281,-0.1098,0.2581,Negative,Very Weak / None,False
+app_geminigooglecom_hours,app_microsoft_powerpoint_hours,25,0.1034,0.6227,0.0732,0.7279,Positive,Very Weak / None,False
+youtube_late_night_videos,app_finder_hours,25,-0.1031,0.6239,-0.1639,0.4338,Negative,Very Weak / None,False
+app_finder_hours,app_microsoft_powerpoint_hours,25,-0.1013,0.6298,0.117,0.5777,Negative,Very Weak / None,False
+watched_youtube_late,app_sucoursesabanciunivedu_hours,25,-0.099,0.6377,-0.1576,0.4519,Negative,Very Weak / None,False
+total_screen_hours,youtube_late_night_videos,25,0.0968,0.6455,0.1419,0.4986,Positive,Very Weak / None,False
+has_exam,app_gemini_hours,25,0.0957,0.649,0.1985,0.3414,Positive,Very Weak / None,False
+total_screen_hours,app_freenotes_hours,25,0.0957,0.6491,0.1029,0.6244,Positive,Very Weak / None,False
+app_freenotes_hours,app_gemini_hours,25,0.0948,0.6522,0.218,0.2952,Positive,Very Weak / None,False
+total_screen_hours,app_mail_hours,25,0.0942,0.6541,0.2042,0.3275,Positive,Very Weak / None,False
+watched_youtube_late,ts_points,16,-0.0925,0.7335,-0.0925,0.7335,Negative,Very Weak / None,False
+ts_points,has_exam,16,-0.0925,0.7335,-0.0925,0.7335,Negative,Very Weak / None,False
+app_x_hours,app_whatsapp_hours,25,-0.091,0.6655,-0.2877,0.1631,Negative,Very Weak / None,False
+watched_youtube_late,app_x_hours,25,-0.0899,0.6693,0.0325,0.8775,Negative,Very Weak / None,False
+app_freenotes_hours,app_finder_hours,25,0.0891,0.6719,0.4229,0.0352,Positive,Very Weak / None,False
+youtube_videos_watched,ts_points,16,0.0888,0.7437,0.0631,0.8165,Positive,Very Weak / None,False
+app_microsoft_powerpoint_hours,app_mail_hours,25,-0.0886,0.6737,-0.2139,0.3045,Negative,Very Weak / None,False
+app_safari_hours,app_freenotes_hours,25,-0.0864,0.6814,-0.0119,0.9551,Negative,Very Weak / None,False
+app_geminigooglecom_hours,app_mail_hours,25,0.0843,0.6888,0.0949,0.652,Positive,Very Weak / None,False
+app_preview_hours,app_instagram_hours,25,0.0842,0.689,0.1155,0.5824,Positive,Very Weak / None,False
+app_youtube_hours,app_sucoursesabanciunivedu_hours,25,0.0829,0.6938,0.0542,0.7971,Positive,Very Weak / None,False
+ts_goal_diff,app_sucoursesabanciunivedu_hours,6,0.0803,0.8798,0.0588,0.9119,Positive,Very Weak / None,False
+app_x_hours,app_gemini_hours,25,-0.0803,0.7027,-0.1221,0.5611,Negative,Very Weak / None,False
+youtube_videos_watched,grade_out_of_100,8,0.0793,0.852,0.2242,0.5934,Positive,Very Weak / None,False
+watched_youtube_late,app_geminigooglecom_hours,25,0.0785,0.7091,-0.013,0.9507,Positive,Very Weak / None,False
+app_geminigooglecom_hours,app_finder_hours,25,-0.0784,0.7096,0.1148,0.5846,Negative,Very Weak / None,False
+youtube_videos_watched,app_mail_hours,25,-0.0779,0.7114,-0.12,0.5678,Negative,Very Weak / None,False
+watched_youtube_late,steps,87,-0.0769,0.4791,-0.0884,0.4153,Negative,Very Weak / None,False
+youtube_late_night_videos,app_sucoursesabanciunivedu_hours,25,-0.0746,0.7229,-0.1372,0.5131,Negative,Very Weak / None,False
+watched_movie,has_exam,108,-0.0745,0.4437,-0.0745,0.4437,Negative,Very Weak / None,False
+app_whatsapp_hours,app_instagram_hours,25,0.0743,0.7242,-0.1343,0.5222,Positive,Very Weak / None,False
+movies_watched,app_whatsapp_hours,25,-0.074,0.7254,-0.0511,0.8082,Negative,Very Weak / None,False
+watched_movie,app_whatsapp_hours,25,-0.074,0.7254,-0.0511,0.8082,Negative,Very Weak / None,False
+youtube_videos_watched,movies_watched,108,0.0739,0.4469,0.1613,0.0954,Positive,Very Weak / None,False
+app_x_hours,app_mail_hours,25,0.0738,0.7257,0.0683,0.7456,Positive,Very Weak / None,False
+app_preview_hours,app_gemini_hours,25,-0.0737,0.7261,-0.0486,0.8176,Negative,Very Weak / None,False
+youtube_late_night_videos,app_geminigooglecom_hours,25,-0.0724,0.7308,-0.0501,0.8121,Negative,Very Weak / None,False
+movies_watched,has_exam,108,-0.071,0.4653,-0.0744,0.4439,Negative,Very Weak / None,False
+is_ts_match_day,app_x_hours,25,-0.0707,0.7368,0.1299,0.5359,Negative,Very Weak / None,False
+app_instagram_hours,app_finder_hours,25,0.0675,0.7486,-0.1128,0.5915,Positive,Very Weak / None,False
+youtube_videos_watched,has_exam,108,-0.0639,0.5111,-0.0241,0.8046,Negative,Very Weak / None,False
+app_preview_hours,app_googlecom_hours,25,-0.062,0.7684,-0.0891,0.6719,Negative,Very Weak / None,False
+app_whatsapp_hours,app_gemini_hours,25,0.0614,0.7708,0.0421,0.8415,Positive,Very Weak / None,False
+watched_movie,app_finder_hours,25,-0.0608,0.7728,-0.0869,0.6796,Negative,Very Weak / None,False
+movies_watched,app_finder_hours,25,-0.0608,0.7728,-0.0869,0.6796,Negative,Very Weak / None,False
+is_ts_match_day,app_preview_hours,25,-0.0608,0.7729,0.0,1.0,Negative,Very Weak / None,False
+youtube_late_night_videos,app_x_hours,25,-0.0606,0.7735,0.0615,0.7704,Negative,Very Weak / None,False
+app_googlecom_hours,app_gemini_hours,25,0.0605,0.7741,-0.1295,0.5374,Positive,Very Weak / None,False
+has_exam,app_instagram_hours,25,-0.0601,0.7752,0.0,1.0,Negative,Very Weak / None,False
+watched_movie,app_instagram_hours,25,0.0588,0.7799,0.0309,0.8835,Positive,Very Weak / None,False
+movies_watched,app_instagram_hours,25,0.0588,0.7799,0.0309,0.8835,Positive,Very Weak / None,False
+watched_youtube_late,is_ts_match_day,108,0.0586,0.5468,0.0586,0.5468,Positive,Very Weak / None,False
+is_ts_match_day,app_freenotes_hours,25,-0.058,0.783,-0.1001,0.634,Negative,Very Weak / None,False
+ts_goal_diff,app_whatsapp_hours,6,-0.0575,0.9139,0.058,0.9131,Negative,Very Weak / None,False
+has_exam,app_microsoft_powerpoint_hours,25,0.0564,0.789,0.2306,0.2675,Positive,Very Weak / None,False
+total_screen_hours,watched_youtube,25,-0.055,0.7941,-0.1415,0.4998,Negative,Very Weak / None,False
+movies_watched,app_youtube_hours,25,-0.0525,0.8031,-0.0104,0.9607,Negative,Very Weak / None,False
+watched_movie,app_youtube_hours,25,-0.0525,0.8031,-0.0104,0.9607,Negative,Very Weak / None,False
+app_youtube_hours,app_preview_hours,25,-0.0523,0.8038,0.0028,0.9893,Negative,Very Weak / None,False
+app_freenotes_hours,app_mail_hours,25,-0.0522,0.8044,-0.1285,0.5406,Negative,Very Weak / None,False
+app_x_hours,app_microsoft_powerpoint_hours,25,-0.0506,0.8102,-0.0544,0.7962,Negative,Very Weak / None,False
+ts_goal_diff,app_youtube_hours,6,0.0498,0.9253,0.2059,0.6955,Positive,Very Weak / None,False
+youtube_late_night_videos,movies_watched,108,-0.0495,0.6106,-0.0079,0.9351,Negative,Very Weak / None,False
+app_microsoft_powerpoint_hours,app_googlecom_hours,25,-0.0485,0.8178,-0.1014,0.6296,Negative,Very Weak / None,False
+has_exam,steps,87,-0.0483,0.6567,-0.0586,0.5897,Negative,Very Weak / None,False
+youtube_late_night_videos,watched_movie,108,-0.0479,0.6227,-0.007,0.9425,Negative,Very Weak / None,False
+app_whatsapp_hours,app_youtube_hours,25,0.0444,0.8331,-0.069,0.7429,Positive,Very Weak / None,False
+is_ts_match_day,steps,87,-0.0438,0.6871,-0.0284,0.7943,Negative,Very Weak / None,False
+app_x_hours,app_freenotes_hours,25,-0.0438,0.8351,-0.1674,0.4239,Negative,Very Weak / None,False
+youtube_late_night_videos,steps,87,-0.0423,0.6974,-0.086,0.4285,Negative,Very Weak / None,False
+has_exam,app_finder_hours,25,-0.0421,0.8417,-0.0601,0.7752,Negative,Very Weak / None,False
+watched_youtube,app_finder_hours,25,0.0421,0.8417,0.0601,0.7752,Positive,Very Weak / None,False
+watched_youtube,app_googlecom_hours,25,-0.0402,0.8485,-0.0995,0.6359,Negative,Very Weak / None,False
+app_finder_hours,app_googlecom_hours,25,0.0385,0.8551,-0.0928,0.6592,Positive,Very Weak / None,False
+watched_youtube,app_x_hours,25,-0.0379,0.8572,-0.1416,0.4996,Negative,Very Weak / None,False
+ts_points,app_gemini_hours,6,0.0373,0.944,0.1005,0.8498,Positive,Very Weak / None,False
+total_screen_hours,watched_movie,25,0.0366,0.862,0.1431,0.4949,Positive,Very Weak / None,False
+total_screen_hours,movies_watched,25,0.0366,0.862,0.1431,0.4949,Positive,Very Weak / None,False
+total_screen_hours,app_preview_hours,25,0.0361,0.8639,0.0269,0.8983,Positive,Very Weak / None,False
+app_geminigooglecom_hours,app_gemini_hours,25,-0.0344,0.8702,-0.0362,0.8634,Negative,Very Weak / None,False
+total_screen_hours,app_gemini_hours,25,0.0343,0.8706,-0.0149,0.9435,Positive,Very Weak / None,False
+youtube_late_night_videos,avg_movie_rating,7,-0.0309,0.9475,-0.1069,0.8195,Negative,Very Weak / None,False
+watched_youtube_late,avg_movie_rating,7,-0.0309,0.9475,-0.1069,0.8195,Negative,Very Weak / None,False
+app_youtube_hours,app_gemini_hours,25,-0.0306,0.8846,0.02,0.9242,Negative,Very Weak / None,False
+app_x_hours,app_preview_hours,25,-0.0284,0.8926,0.0492,0.8152,Negative,Very Weak / None,False
+has_exam,app_x_hours,25,-0.0265,0.8998,0.085,0.6864,Negative,Very Weak / None,False
+watched_youtube,app_gemini_hours,25,0.026,0.902,-0.0611,0.7718,Positive,Very Weak / None,False
+youtube_late_night_videos,has_exam,108,-0.0251,0.7968,-0.0113,0.9074,Negative,Very Weak / None,False
+app_whatsapp_hours,app_microsoft_powerpoint_hours,25,-0.0249,0.906,-0.0031,0.9881,Negative,Very Weak / None,False
+steps,app_microsoft_powerpoint_hours,25,0.022,0.9169,0.3388,0.0976,Positive,Very Weak / None,False
+watched_youtube,app_instagram_hours,25,-0.0215,0.9187,-0.057,0.7866,Negative,Very Weak / None,False
+youtube_videos_watched,app_microsoft_powerpoint_hours,25,-0.0209,0.921,-0.0083,0.9685,Negative,Very Weak / None,False
+watched_youtube_late,ts_goal_diff,16,-0.0203,0.9405,-0.018,0.9471,Negative,Very Weak / None,False
+app_safari_hours,app_preview_hours,25,0.0202,0.9236,-0.0167,0.9367,Positive,Very Weak / None,False
+app_x_hours,app_googlecom_hours,25,-0.0201,0.9241,-0.0135,0.9488,Negative,Very Weak / None,False
+app_whatsapp_hours,app_googlecom_hours,25,-0.0196,0.926,-0.2084,0.3176,Negative,Very Weak / None,False
+is_ts_match_day,app_instagram_hours,25,-0.0179,0.9323,0.0654,0.7561,Negative,Very Weak / None,False
+youtube_videos_watched,is_ts_match_day,108,0.0177,0.8556,0.1378,0.1549,Positive,Very Weak / None,False
+app_sucoursesabanciunivedu_hours,app_googlecom_hours,25,-0.0174,0.9343,-0.084,0.6898,Negative,Very Weak / None,False
+app_sucoursesabanciunivedu_hours,app_mail_hours,25,-0.0156,0.9412,-0.1136,0.5886,Negative,Very Weak / None,False
+app_safari_hours,app_mail_hours,25,0.0139,0.9473,0.1313,0.5315,Positive,Very Weak / None,False
+app_freenotes_hours,app_microsoft_powerpoint_hours,25,0.0137,0.9483,-0.1646,0.4317,Positive,Very Weak / None,False
+watched_youtube,has_exam,108,0.0118,0.9034,0.0118,0.9034,Positive,Very Weak / None,False
+watched_youtube_late,has_exam,108,-0.0114,0.9071,-0.0114,0.9071,Negative,Very Weak / None,False
+watched_youtube,ts_goal_diff,16,0.0109,0.968,0.1164,0.6678,Positive,Very Weak / None,False
+watched_youtube_late,movies_watched,108,-0.0101,0.9175,0.002,0.9835,Negative,Very Weak / None,False
+youtube_late_night_videos,is_ts_match_day,108,0.0084,0.9312,0.0563,0.5625,Positive,Very Weak / None,False
+watched_movie,app_x_hours,25,-0.0047,0.9823,0.0409,0.8461,Negative,Very Weak / None,False
+movies_watched,app_x_hours,25,-0.0047,0.9823,0.0409,0.8461,Negative,Very Weak / None,False
+watched_youtube_late,watched_movie,108,0.003,0.9752,0.003,0.9752,Positive,Very Weak / None,False
+steps,app_finder_hours,25,-0.0022,0.9919,0.018,0.932,Negative,Very Weak / None,False
