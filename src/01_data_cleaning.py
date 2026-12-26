@@ -186,7 +186,7 @@ def clean_letterboxd():
 
 
 # ==========================================
-# 4. YOUTUBE CLEANING (Takeout Klasöründen)
+# 4. YOUTUBE CLEANING (Türkçe Takeout HTML/JSON)
 # ==========================================
 def clean_youtube():
     takeout_dir = RAW_DIR / "Takeout"
@@ -197,10 +197,46 @@ def clean_youtube():
     print("YouTube verisi işleniyor...")
     records = []
 
-    json_files = list(takeout_dir.rglob("watch-history.json"))
-    html_files = list(takeout_dir.rglob("watch-history.html"))
+    tr_months = {
+        "Oca": "01", "Şub": "02", "Mar": "03", "Nis": "04",
+        "May": "05", "Haz": "06", "Tem": "07", "Ağu": "08",
+        "Eyl": "09", "Eki": "10", "Kas": "11", "Ara": "12",
+    }
 
-    if json_files:
+    html_files = list(takeout_dir.rglob("izleme-geçmişi.html")) + list(takeout_dir.rglob("watch-history.html"))
+    json_files = list(takeout_dir.rglob("izleme-geçmişi.json")) + list(takeout_dir.rglob("watch-history.json"))
+
+    if html_files:
+        content = html_files[0].read_text(encoding="utf-8", errors="ignore")
+        # Türkçe tarih kalıbı: örn. 28 Eyl 2026 22:15:30
+        tr_matches = re.findall(
+            r"(\d{1,2})\s+(Oca|Şub|Mar|Nis|May|Haz|Tem|Ağu|Eyl|Eki|Kas|Ara)\s+(\d{4})\s+(\d{2}):(\d{2}):(\d{2})",
+            content
+        )
+        for day, mon_tr, year, hour, minute, second in tr_matches:
+            mon_num = tr_months[mon_tr]
+            dt = datetime.strptime(f"{year}-{mon_num}-{int(day):02d} {hour}:{minute}:{second}", "%Y-%m-%d %H:%M:%S")
+            rec_date = dt.date()
+            if rec_date < START_DATE:
+                continue
+            records.append({"date": rec_date, "hour": dt.hour})
+
+        # Yedek: İngilizce tarih kalıbı varsa onu da dene
+        if not records:
+            en_matches = re.findall(
+                r"([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4},\s+\d{1,2}:\d{2}:\d{2}\s+(?:AM|PM))",
+                content
+            )
+            for d_str in en_matches:
+                dt = pd.to_datetime(d_str, errors="coerce")
+                if pd.isna(dt):
+                    continue
+                rec_date = dt.date()
+                if rec_date < START_DATE:
+                    continue
+                records.append({"date": rec_date, "hour": dt.hour})
+
+    elif json_files:
         with open(json_files[0], "r", encoding="utf-8") as f:
             data = json.load(f)
             for item in data:
@@ -213,31 +249,9 @@ def clean_youtube():
                 rec_date = dt.date()
                 if rec_date < START_DATE:
                     continue
-                records.append({
-                    "date": rec_date,
-                    "hour": dt.hour,
-                    "title": item.get("title", ""),
-                })
-    elif html_files:
-        content = html_files[0].read_text(encoding="utf-8", errors="ignore")
-        date_matches = re.findall(
-            r"([A-Z][a-z]{2}\s+\d{1,2},\s+\d{4},\s+\d{1,2}:\d{2}:\d{2}\s+(?:AM|PM))",
-            content
-        )
-        for d_str in date_matches:
-            dt = pd.to_datetime(d_str, errors="coerce")
-            if pd.isna(dt):
-                continue
-            rec_date = dt.date()
-            if rec_date < START_DATE:
-                continue
-            records.append({
-                "date": rec_date,
-                "hour": dt.hour,
-                "title": "",
-            })
+                records.append({"date": rec_date, "hour": dt.hour})
     else:
-        print("[ERROR] Takeout klasörü içinde watch-history.json veya watch-history.html bulunamadı.")
+        print("[ERROR] Takeout içinde izleme-geçmişi.html veya .json bulunamadı.")
         return
 
     if not records:
