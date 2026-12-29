@@ -2,65 +2,90 @@ from pathlib import Path
 import json
 import pandas as pd
 
-SPOTIFY_DIR = Path("data/raw/Spotify Extended Streaming History")
+START_DATE = "2026-09-28"
 OUT_PATH = Path("data/processed/spotify_daily.csv")
-OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
-def main():
-    files = sorted(SPOTIFY_DIR.glob("Streaming_History_Audio_*.json"))
-    if not files:
-        print(f"[ERROR] No Audio JSON files found in {SPOTIFY_DIR}")
-        return
+def find_spotify_json_files():
+    raw_dir = Path("data/raw")
+    patterns = [
+        "**/Streaming_History_Audio_*.json",
+        "**/StreamingHistory*.json",
+    ]
+    files = []
+    for p in patterns:
+        files.extend(raw_dir.glob(p))
+    return sorted(set(files))
 
-    print(f"[INFO] Reading {len(files)} Spotify audio history files...")
+
+def load_records(files):
     records = []
     for f in files:
         with open(f, "r", encoding="utf-8") as fp:
-            records.extend(json.load(fp))
+            data = json.load(fp)
+            if isinstance(data, list):
+                records.extend(data)
+    return records
 
+
+def main():
+    files = find_spotify_json_files()
+    if not files:
+        print("[ERROR] data/raw altında Spotify JSON dosyası bulunamadı.")
+        return
+
+    print(f"[INFO] {len(files)} Spotify JSON dosyası okunuyor...")
+    records = load_records(files)
     df = pd.DataFrame(records)
-    print(f"[INFO] Total raw plays loaded: {len(df):,}")
 
-    # Convert UTC timestamp to Istanbul local time
-    ts = pd.to_datetime(df["ts"], utc=True).dt.tz_convert("Europe/Istanbul")
-    df["date"] = ts.dt.strftime("%Y-%m-%d")
-    df["hour"] = ts.dt.hour
-    df["ms_played"] = pd.to_numeric(df["ms_played"], errors="coerce").fillna(0)
-    df["hours_played"] = df["ms_played"] / (1000 * 60 * 60)
-    df["is_late_night"] = df["hour"].isin([0, 1, 2, 3, 4])
-    df["skipped"] = df["skipped"].fillna(False).astype(bool)
+    # Extended Streaming History (ts, ms_played) veya standart (endTime, msPlayed) desteği
+    if "ts" in df.columns:
+        df["dt"] = pd.to_datetime(df["ts"], utc=True, errors="coerce").dt.tz_convert("Europe/Istanbul")
+        df["ms"] = pd.to_numeric(df["ms_played"], errors="coerce").fillna(0)
+        df["artist"] = df.get("master_metadata_album_artist_name")
+        df["track"] = df.get("master_metadata_track_name")
+        df["skipped"] = df["skipped"].fillna(False).astype(bool) if "skipped" in df.columns else (df["ms"] < 30000)
+    else:
+        df["dt"] = pd.to_datetime(df["endTime"], errors="coerce")
+        df["ms"] = pd.to_numeric(df["msPlayed"], errors="coerce").fillna(0)
+        df["artist"] = df.get("artistName")
+        df["track"] = df.get("trackName")
+        df["skipped"] = df["ms"] < 30000
 
-    track_col = "spotify_track_uri" if "spotify_track_uri" in df.columns else "master_metadata_track_name"
-    artist_col = "master_metadata_album_artist_name"
+    df = df.dropna(subset=["dt"]).copy()
+    df["date"] = df["dt"].dt.strftime("%Y-%m-%d")
+    df["hour"] = df["dt"].dt.hour
 
-    daily = df.groupby("date").agg(
-        spotify_hours=("hours_played", "sum"),
-        spotify_plays=("ms_played", "count"),
-        spotify_unique_tracks=(track_col, "nunique"),
-        spotify_unique_artists=(artist_col, "nunique"),
-        spotify_skip_rate=("skipped", "mean"),
-    ).reset_index()
+    # Sadece proje dönemi: 28 Eylül 2026 ve sonrası
+    before_count = len(df)
+    df = df[df["date"] >= START_DATE].copy()
+    print(f"[INFO] Tarih filtresi (>= {START_DATE}): {before_count} -> {len(df)} kayıt")
 
-    late = (
-        df[df["is_late_night"]]
-        .groupby("date")["hours_played"]
-        .sum()
+    if df.empty:
+        print("[WARN] Seçilen tarih sonrasında kayıt bulunamadı.")
+        return
+
+    df["hours"] = df["ms"] / 3_600_000.0
+    df["is_night"] = df["hour"].between(0, 4)  # 00:00 - 04:59
+    df["night_hours"] = df["hours"].where(df["is_night"], 0.0)
+
+    daily = (
+        df.groupby("date")
+        .agg(
+            spotify_hours=("hours", "sum"),
+            spotify_night_hours=("night_hours", "sum"),
+            unique_artists=("artist", "nunique"),
+            unique_tracks=("track", "nunique"),
+            skip_rate=("skipped", "mean"),
+        )
         .reset_index()
-        .rename(columns={"hours_played": "spotify_late_night_hours"})
+        .sort_values("date")
     )
 
-    daily = daily.merge(late, on="date", how="left")
-    daily["spotify_late_night_hours"] = daily["spotify_late_night_hours"].fillna(0.0)
-
-    for col in ["spotify_hours", "spotify_late_night_hours", "spotify_skip_rate"]:
-        daily[col] = daily[col].round(4)
-
-    daily = daily.sort_values("date").reset_index(drop=True)
+    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     daily.to_csv(OUT_PATH, index=False)
-
-    print(f"[DONE] Saved {len(daily)} days of Spotify data to {OUT_PATH}")
-    print(f"       Date range: {daily['date'].min()} -> {daily['date'].max()}")
+    print(f"[DONE] Kaydedildi: {OUT_PATH} ({len(daily)} gün)")
+    print(daily.head(5).to_string(index=False))
 
 
 if __name__ == "__main__":
