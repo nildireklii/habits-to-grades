@@ -1,4 +1,3 @@
-cat << 'EOF' > src/10_extract_genis_aile.py
 from pathlib import Path
 import re
 import html as html_lib
@@ -23,7 +22,6 @@ TR_MONTHS = {
     "ara": 12, "aralık": 12, "aralik": 12,
 }
 
-# Örn: "25 Ara 2026 22:15:30" veya "5 Oca 2025 01:02:03"
 DATE_RE = re.compile(
     r"(\d{1,2})\s+([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(\d{4})\s+(\d{2}):(\d{2}):(\d{2})"
 )
@@ -31,7 +29,6 @@ DATE_RE = re.compile(
 
 def parse_genis_aile_dates(html_path: Path):
     text = html_path.read_text(encoding="utf-8", errors="ignore")
-    # Her Takeout kartı 'content-cell mdl-cell mdl-cell--6-col mdl-typography--body-1' içinde yer alır
     blocks = text.split("content-cell mdl-cell mdl-cell--6-col mdl-typography--body-1")
     matched_dates = []
 
@@ -99,5 +96,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-EOF
-python3 src/10_extract_genis_aile.py
