@@ -114,10 +114,15 @@ def main() -> None:
     if not unmapped and not missing_in_df:
         print("[OK] Tüm app_* sütunları eksiksiz eşleşti.\n")
 
-    # Her kategori için günlük toplam saat sütunu oluştur (NaN değerleri 0 kabul ederek topla)
+    # Ekran süresi verisinin hiç olmadığı günleri tespit et (tüm app_* sütunları NaN)
+    all_missing_days = df[sorted(all_app_cols)].isna().all(axis=1).sum()
+    print(f"[CHECK] Hiç app_* verisi olmayan (tümü NaN) gün sayısı: {all_missing_days}\n")
+
+    # Her kategori için günlük toplam saat sütunu oluştur
+    # En az 1 uygulama verisi varsa topla; tümü NaN ise (veri olmayan gün) NaN bırak
     for cat_name, cols in APP_CATEGORIES.items():
         existing_cols = [c for c in cols if c in df.columns]
-        df[cat_name] = df[existing_cols].fillna(0).sum(axis=1).round(4)
+        df[cat_name] = df[existing_cols].sum(axis=1, min_count=1).round(4)
 
     # Kaydet
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -126,7 +131,7 @@ def main() -> None:
 
     # Kontrol için kategori özetleri
     print("Kategori Günlük Ortalama Süreleri (saat):")
-    summary = df[list(APP_CATEGORIES.keys())].agg(["mean", "max", "sum"]).T.round(2)
+    summary = df[list(APP_CATEGORIES.keys())].agg(["count", "mean", "max", "sum"]).T.round(2)
     print(summary.to_string())
 
 
